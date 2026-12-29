@@ -11,43 +11,7 @@ A reference proof-of-concept showing how to turn the UK **FCA Handbook API** int
 3. **Grounded Structured AI Summary (`ai_summariser.py`)** — Produces strict JSON output (`change_type`, `plain_english_summary`, `exact_quote_added`, `suggested_action`) and runs a deterministic substring check (`quote_verified`) to verify quotes actually appear in added diff lines. Supports `mock` (zero-cost local demo), `openai`, and `anthropic`.
 4. **Append-Only Audit Trail (`audit_events`)** — Records `RULE_INGESTED`, `DIFF_DETECTED`, `CONTROL_IMPACTED`, `AI_SUMMARY_GENERATED`, and human `COMPLIANCE_REVIEWED` sign-off events.
 
-## Free Cloud Deployment (Neon + Streamlit Community Cloud — No Docker Needed)
 
-1. **Push this repository to GitHub** (see commands below). `.gitignore` already excludes `.env` and `.streamlit/secrets.toml`.
-2. **Create a free PostgreSQL database on Neon** (PostgreSQL 13+) and copy the full `DATABASE_URL` (including `?sslmode=require`).
-3. **Run `schema.sql` once** in the Neon **SQL Editor** (paste the full contents of `schema.sql` and execute).
-4. **Seed demo records once from your local machine** (`LLM_PROVIDER=mock` requires no paid API key):
-   ```bash
-   pip install -r requirements.txt
-   ```
-   * **macOS / Linux:**
-     ```bash
-     DATABASE_URL="YOUR_NEON_DATABASE_URL" LLM_PROVIDER=mock python seed_demo.py
-     ```
-   * **Windows (PowerShell):**
-     ```powershell
-     $env:DATABASE_URL="YOUR_NEON_DATABASE_URL"; $env:LLM_PROVIDER="mock"; python seed_demo.py
-     ```
-5. **Deploy on Streamlit Community Cloud:**
-   * Connect your GitHub repository and select `app.py` as the main file path.
-   * Under **Settings → Secrets**, add:
-     ```toml
-     DATABASE_URL = "YOUR_NEON_DATABASE_URL"
-     ```
-   * Deploy. `app.py` reads `DATABASE_URL` from environment variables first, then falls back to `st.secrets["DATABASE_URL"]`.
-
-## Push This Project to Your GitHub
-
-Create an empty repository on GitHub first, then run inside the project directory:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: FCA Handbook API compliance diff & audit PoC"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git push -u origin main
-```
 
 ## Local Quickstart (One Command with Docker)
 
